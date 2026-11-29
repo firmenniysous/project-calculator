@@ -39,6 +39,7 @@ const numbersBtn = document.querySelectorAll(".number");
 const operators = document.querySelectorAll(".operator");
 const equal = document.getElementById("equal");
 const eraseLast = document.getElementById("erase-last");
+const clearAll = document.getElementById("clear-all");
 
 numbersBtn.forEach(btn => {
     btn.addEventListener("click", e => {
@@ -131,3 +132,13 @@ eraseLast.addEventListener("click", () => {
     console.log(`result: ${result}`);
     console.log(`current number: ${currentNumber}`);
 });
+
+clearAll.addEventListener("click", () => {
+    firstNumber = '';
+    secondNumber = '';
+    result = '';
+    currentNumber = 0;
+    numberOneArr = [];
+    output.textContent = 0;
+})
+
