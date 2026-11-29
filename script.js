@@ -96,13 +96,13 @@ equal.addEventListener("click", () => {
     } if (firstNumber !== ''
         && secondNumber !== ''
     ) {
-        if (result === '') {
-        result = operate(firstNumber, operator, secondNumber);
-        output.textContent = result;
+        if (result !== '') {
+            firstNumber = result;
+            result = operate(result, operator, secondNumber);
+            output.textContent = result;
         } else {
-        firstNumber = result;
-        result = operate(result, operator, secondNumber);
-        output.textContent = result;
+            result = operate(firstNumber, operator, secondNumber);
+            output.textContent = result;
         }
     }
         console.log(`first: ${firstNumber}`);
@@ -122,10 +122,6 @@ eraseLast.addEventListener("click", () => {
     operator = '';
     result = '';
     currentNumber = '';
-    if (isNaN(output.textContent)) {
-        firstNumber = 0;
-        output.textContent = firstNumber;
-    }
     console.log(`first: ${firstNumber}`);
     console.log(`operator: ${operator}`);
     console.log(`second: ${secondNumber}`);
