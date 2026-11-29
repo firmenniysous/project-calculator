@@ -116,20 +116,18 @@ eraseLast.addEventListener("click", () => {
     numberOneArr.pop();
     currentNumber = Number(numberOneArr.join(""));
     output.textContent = currentNumber;
-    if (firstNumber !== ''
-        && secondNumber !== ''
-        && operator !== ''
-        && result !== ''
-    ) {
-        firstNumber = currentNumber;
-        secondNumber = '';
-        operator = '';
-        result = '';
-        currentNumber = '';
+    firstNumber = currentNumber;
+    secondNumber = '';
+    operator = '';
+    result = '';
+    currentNumber = '';
+    if (isNaN(output.textContent)) {
+        firstNumber = 0;
+        output.textContent = firstNumber;
     }
     console.log(`first: ${firstNumber}`);
     console.log(`operator: ${operator}`);
     console.log(`second: ${secondNumber}`);
     console.log(`result: ${result}`);
     console.log(`current number: ${currentNumber}`);
-})
+});
