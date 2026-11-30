@@ -121,6 +121,7 @@ eraseLast.addEventListener("click", () => {
     numberOneArr = String(output.textContent).split('');
     numberOneArr.pop();
     currentNumber = Number(numberOneArr.join(""));
+    numberOneArr = [];
     output.textContent = currentNumber;
     if (firstNumber !== ''
         && operator !== ''
@@ -131,14 +132,6 @@ eraseLast.addEventListener("click", () => {
         secondNumber = '';
         result = '';
         operator = '';
-    } else if (
-        firstNumber !== ''
-        && operator !== ''
-        && secondNumber === ''
-        && result === ''
-    ) {
-        firstNumber = currentNumber;
-        currentNumber = '';
     }
         console.log(`first: ${firstNumber}`);
         console.log(`operator: ${operator}`);
