@@ -108,13 +108,13 @@ equal.addEventListener("click", () => {
         }
     }
     numberOneArr = [];
-        console.log(`first: ${firstNumber}`);
-        console.log(`operator: ${operator}`);
-        console.log(`second: ${secondNumber}`);
-        console.log(`result: ${result}`);
-        console.log(`current number: ${currentNumber}`);
-        console.log(`number one array: ${numberOneArr}`);
-        console.log("");
+    console.log(`first: ${firstNumber}`);
+    console.log(`operator: ${operator}`);
+    console.log(`second: ${secondNumber}`);
+    console.log(`result: ${result}`);
+    console.log(`current number: ${currentNumber}`);
+    console.log(`number one array: ${numberOneArr}`);
+    console.log("");
 });
 
 eraseLast.addEventListener("click", () => {
