@@ -80,6 +80,8 @@ operators.forEach(btn => {
         console.log(`second: ${secondNumber}`);
         console.log(`result: ${result}`);
         console.log(`current number: ${currentNumber}`);
+        console.log(`number one array: ${numberOneArr}`);
+        console.log("");
     });
 });
 
@@ -105,11 +107,14 @@ equal.addEventListener("click", () => {
             output.textContent = result;
         }
     }
+    numberOneArr = [];
         console.log(`first: ${firstNumber}`);
         console.log(`operator: ${operator}`);
         console.log(`second: ${secondNumber}`);
         console.log(`result: ${result}`);
         console.log(`current number: ${currentNumber}`);
+        console.log(`number one array: ${numberOneArr}`);
+        console.log("");
 });
 
 eraseLast.addEventListener("click", () => {
@@ -117,16 +122,31 @@ eraseLast.addEventListener("click", () => {
     numberOneArr.pop();
     currentNumber = Number(numberOneArr.join(""));
     output.textContent = currentNumber;
-    firstNumber = currentNumber;
-    secondNumber = '';
-    operator = '';
-    result = '';
-    currentNumber = '';
-    console.log(`first: ${firstNumber}`);
-    console.log(`operator: ${operator}`);
-    console.log(`second: ${secondNumber}`);
-    console.log(`result: ${result}`);
-    console.log(`current number: ${currentNumber}`);
+    if (firstNumber !== ''
+        && operator !== ''
+        && secondNumber !== ''
+        && result !== ''
+    ) {
+        firstNumber = '';
+        secondNumber = '';
+        result = '';
+        operator = '';
+    } else if (
+        firstNumber !== ''
+        && operator !== ''
+        && secondNumber === ''
+        && result === ''
+    ) {
+        firstNumber = currentNumber;
+        currentNumber = '';
+    }
+        console.log(`first: ${firstNumber}`);
+        console.log(`operator: ${operator}`);
+        console.log(`second: ${secondNumber}`);
+        console.log(`result: ${result}`);
+        console.log(`current number: ${currentNumber}`);
+        console.log(`number one array: ${numberOneArr}`);
+        console.log("");
 });
 
 clearAll.addEventListener("click", () => {
@@ -136,5 +156,12 @@ clearAll.addEventListener("click", () => {
     currentNumber = 0;
     numberOneArr = [];
     output.textContent = 0;
+    console.log(`first: ${firstNumber}`);
+    console.log(`operator: ${operator}`);
+    console.log(`second: ${secondNumber}`);
+    console.log(`result: ${result}`);
+    console.log(`current number: ${currentNumber}`);
+    console.log(`number one array: ${numberOneArr}`);
+    console.log("");
 })
 
