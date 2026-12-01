@@ -63,17 +63,27 @@ operators.forEach(btn => {
     btn.addEventListener ("click", e => {
         if (firstNumber === '') {
             firstNumber = currentNumber;
+            output.textContent = firstNumber;
         } else {
             secondNumber = currentNumber;
+            output.textContent = secondNumber;
         }
         if (firstNumber !== '' && secondNumber !== '') {
-            result = '';
-            firstNumber = operate(firstNumber, operator, secondNumber);
-            secondNumber = '';
-            operator = '';
+            if (secondNumber === 0) {
+                output.textContent = errorMessage;
+                numbersBtn.forEach(btn => (btn.disabled = true));
+                operators.forEach(btn => (btn.disabled = true));
+                equal.disabled = true;
+                eraseLast.disabled = true;
+            } else {
+                result = '';
+                firstNumber = operate(firstNumber, operator, secondNumber);
+                secondNumber = '';
+                operator = '';
+                output.textContent = firstNumber;
+            }
         }
         currentNumber = '';
-        output.textContent = firstNumber;
         operator = e.target.textContent;
         numberOneArr = [];
         console.log(`first: ${firstNumber}`);
