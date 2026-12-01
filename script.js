@@ -40,6 +40,7 @@ const operators = document.querySelectorAll(".operator");
 const equal = document.getElementById("equal");
 const eraseLast = document.getElementById("erase-last");
 const clearAll = document.getElementById("clear-all");
+const errorMessage = "ERROR";
 
 numbersBtn.forEach(btn => {
     btn.addEventListener("click", e => {
