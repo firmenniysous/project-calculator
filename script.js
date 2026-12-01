@@ -132,6 +132,16 @@ eraseLast.addEventListener("click", () => {
         secondNumber = '';
         result = '';
         operator = '';
+    } else if (
+        firstNumber !== ''
+        && operator !== ''
+        && secondNumber === ''
+        && result === ''
+    ) {
+        firstNumber = currentNumber;
+        currentNumber = '';
+        secondNumber = '';
+        result = '';
     }
         console.log(`first: ${firstNumber}`);
         console.log(`operator: ${operator}`);
