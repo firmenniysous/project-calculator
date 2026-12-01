@@ -87,7 +87,7 @@ operators.forEach(btn => {
 });
 
 
-equal.addEventListener("click", () => {
+equal.addEventListener("click", e => {
     if (firstNumber === ''
         && secondNumber === ''
     ) {
@@ -98,7 +98,17 @@ equal.addEventListener("click", () => {
         secondNumber = currentNumber;
     } if (firstNumber !== ''
         && secondNumber !== ''
-    ) {
+    ) { if (secondNumber === 0) {
+        output.textContent = errorMessage;
+        result = '';
+        firstNumber = '';
+        secondNumber = '';
+        currentNumber = 0;
+        e.target.disabled = true;
+        eraseLast.disabled = true;
+        operators.forEach(btn => (btn.disabled = true));
+        numbersBtn.forEach(btn => (btn.disabled = true));
+    } else {
         if (result !== '') {
             firstNumber = result;
             result = operate(result, operator, secondNumber);
@@ -107,6 +117,7 @@ equal.addEventListener("click", () => {
             result = operate(firstNumber, operator, secondNumber);
             output.textContent = result;
         }
+    }
     }
     numberOneArr = [];
     console.log(`first: ${firstNumber}`);
@@ -154,7 +165,12 @@ eraseLast.addEventListener("click", () => {
 });
 
 clearAll.addEventListener("click", () => {
+    numbersBtn.forEach(btn => (btn.disabled = false));
+    operators.forEach(btn => (btn.disabled = false));
+    equal.disabled = false;
+    eraseLast.disabled = false;
     firstNumber = '';
+    operator = '';
     secondNumber = '';
     result = '';
     currentNumber = 0;
