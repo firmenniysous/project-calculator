@@ -41,6 +41,7 @@ const equal = document.getElementById("equal");
 const eraseLast = document.getElementById("erase-last");
 const clearAll = document.getElementById("clear-all");
 const errorMessage = "ERROR";
+const point = document.getElementById("point");
 
 numbersBtn.forEach(btn => {
     btn.addEventListener("click", e => {
@@ -55,6 +56,7 @@ numbersBtn.forEach(btn => {
             }
         numberOneArr.push(e.target.textContent);
         currentNumber = Number(numberOneArr.join(''));
+        numberOneArr.includes(".") ? point.disabled = true : point.disabled = false;
         output.textContent = numberOneArr.join('');
     })
 });
