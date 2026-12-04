@@ -55,7 +55,7 @@ numbersBtn.forEach(btn => {
             }
         numberOneArr.push(e.target.textContent);
         currentNumber = Number(numberOneArr.join(''));
-        output.textContent = currentNumber;
+        output.textContent = numberOneArr.join('');
     })
 });
 
@@ -66,7 +66,7 @@ operators.forEach(btn => {
             output.textContent = firstNumber;
         } else {
             secondNumber = currentNumber;
-            output.textContent = secondNumber;
+            output.textContent = firstNumber;
         }
         if (firstNumber !== '' && secondNumber !== '') {
             if (secondNumber === 0) {
