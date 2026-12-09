@@ -42,9 +42,22 @@ const eraseLast = document.getElementById("erase-last");
 const clearAll = document.getElementById("clear-all");
 const errorMessage = "ERROR";
 const point = document.getElementById("point");
+const zero = document.getElementById("zero");
+
+zero.addEventListener("click", e => {
+    if (numberOneArr.length === 0 || numberOneArr[0] === '0') {
+        zero.disabled = true;
+    } else {
+        zero.disabled = false;
+    }
+})
 
 numbersBtn.forEach(btn => {
     btn.addEventListener("click", e => {
+        if (numberOneArr[0] === '0') {
+            numberOneArr.shift();
+            zero.disabled = false;
+        }
         if (firstNumber !== '' 
             && secondNumber !== ''
             && currentNumber !== 0) {
