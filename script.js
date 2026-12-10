@@ -158,8 +158,8 @@ eraseLast.addEventListener("click", () => {
     numberOneArr = String(output.textContent).split('');
     numberOneArr.pop();
     currentNumber = Number(numberOneArr.join(""));
-    numberOneArr = [];
-    output.textContent = currentNumber;
+    currentNumber === 0 ? output.textContent = currentNumber : output.textContent = numberOneArr.join("");
+
     if (firstNumber !== ''
         && operator !== ''
         && secondNumber !== ''
