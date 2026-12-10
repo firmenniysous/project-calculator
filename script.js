@@ -13,6 +13,7 @@ function multiply(a, b) {
 function divide(a, b) {
     return a / b;
 }
+
 let numberOneArr = [];
 let currentNumber = 0;
 let operator = "";
@@ -50,12 +51,17 @@ zero.addEventListener("click", e => {
     } else {
         zero.disabled = false;
     }
+});
+
+point.addEventListener("click", () => {
+    if (numberOneArr.length === 0) {
+        numberOneArr.unshift(0);
+    }
 })
 
 numbersBtn.forEach(btn => {
     btn.addEventListener("click", e => {
         if (numberOneArr[0] === '0') {
-            numberOneArr.shift();
             zero.disabled = false;
         }
         if (firstNumber !== '' 
@@ -71,6 +77,13 @@ numbersBtn.forEach(btn => {
         currentNumber = Number(numberOneArr.join(''));
         numberOneArr.includes(".") ? point.disabled = true : point.disabled = false;
         output.textContent = numberOneArr.join('');
+        console.log(`first: ${firstNumber}`);
+        console.log(`operator: ${operator}`);
+        console.log(`second: ${secondNumber}`);
+        console.log(`result: ${result}`);
+        console.log(`current number: ${currentNumber}`);
+        console.log(`number one array: ${numberOneArr}`);
+        console.log("");
     })
 });
 
@@ -209,4 +222,3 @@ clearAll.addEventListener("click", () => {
     console.log(`number one array: ${numberOneArr}`);
     console.log("");
 })
-
