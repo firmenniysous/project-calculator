@@ -106,6 +106,7 @@ operators.forEach(btn => {
             } else {
                 result = '';
                 firstNumber = operate(firstNumber, operator, secondNumber);
+                firstNumber = Math.round(firstNumber * 100000) / 100000;
                 secondNumber = '';
                 operator = '';
                 output.textContent = firstNumber;
@@ -150,12 +151,25 @@ equal.addEventListener("click", e => {
         if (result !== '') {
             firstNumber = result;
             result = operate(result, operator, secondNumber);
+            result = Math.round(result * 100000) / 100000;
             output.textContent = result;
         } else {
             result = operate(firstNumber, operator, secondNumber);
+            result = Math.round(result * 100000) / 100000;
             output.textContent = result;
         }
     }
+    }
+    if (String(result).length > 11) {
+        output.textContent = errorMessage;
+        result = '';
+        firstNumber = '';
+        secondNumber = '';
+        currentNumber = 0;
+        e.target.disabled = true;
+        eraseLast.disabled = true;
+        operators.forEach(btn => (btn.disabled = true));
+        numbersBtn.forEach(btn => (btn.disabled = true));
     }
     numberOneArr = [];
     console.log(`first: ${firstNumber}`);
