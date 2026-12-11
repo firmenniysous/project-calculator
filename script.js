@@ -73,8 +73,10 @@ numbersBtn.forEach(btn => {
                 currentNumber = 0;
                 numberOneArr = [];
             }
-        numberOneArr.push(e.target.textContent);
-        currentNumber = Number(numberOneArr.join(''));
+        if (numberOneArr.length < 11) {
+            numberOneArr.push(e.target.textContent);
+            currentNumber = Number(numberOneArr.join(''));
+        }
         numberOneArr.includes(".") ? point.disabled = true : point.disabled = false;
         output.textContent = numberOneArr.join('');
         console.log(`first: ${firstNumber}`);
@@ -86,6 +88,8 @@ numbersBtn.forEach(btn => {
         console.log("");
     })
 });
+
+
 
 operators.forEach(btn => {
     btn.addEventListener ("click", e => {
