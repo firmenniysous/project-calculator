@@ -101,7 +101,7 @@ operators.forEach(btn => {
             output.textContent = firstNumber;
         }
         if (firstNumber !== '' && secondNumber !== '') {
-            if (secondNumber === 0) {
+            if (secondNumber === 0 && operator === '/') {
                 output.textContent = errorMessage;
                 numbersBtn.forEach(btn => (btn.disabled = true));
                 operators.forEach(btn => (btn.disabled = true));
