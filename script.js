@@ -139,13 +139,15 @@ operators.forEach(btn => {
 equal.addEventListener("click", e => {
     if (firstNumber === ''
         && secondNumber === ''
-    ) {
-        output.textContent = currentNumber;
-    } else if (firstNumber !== ''
-        && secondNumber === ''
-    ) {
-        secondNumber = currentNumber;
-    } if (firstNumber !== ''
+    ) {output.textContent = currentNumber} else if 
+        (firstNumber !== ''
+        && secondNumber === '') 
+            { if (currentNumber !== '')
+                {secondNumber = currentNumber;} else {
+                secondNumber = firstNumber;
+            }
+    } 
+    if (firstNumber !== ''
         && secondNumber !== ''
     ) { if (secondNumber === 0 && operator === '/') {
         output.textContent = errorMessage;
