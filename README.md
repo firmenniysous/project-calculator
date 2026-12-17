@@ -4,7 +4,7 @@ An interactive calculator built with HTML, CSS, and JavaScript. This project was
 
 ## Live Demo
 
-[View Live Demo](YOUR-LIVE-DEMO-LINK)
+[View Live Demo](https://firmenniysous.github.io/project-calculator/)
 
 ## Features
 
@@ -79,7 +79,7 @@ To run this project locally:
 1. Clone the repository:
 
    ```bash
-   git clone YOUR-REPOSITORY-LINK
+   git clone git@github.com:firmenniysous/project-calculator.git
    ```
 
 2. Navigate to the project directory:
