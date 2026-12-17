@@ -109,7 +109,9 @@ operators.forEach(btn => {
                 operator = '';
                 output.textContent = firstNumber
         }
-        if (firstNumber === Infinity) {
+        if (firstNumber === Infinity
+            || String(firstNumber).length > 11
+        ) {
                 output.textContent = errorMessage;
                 result = '';
                 firstNumber = '';
