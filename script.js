@@ -210,9 +210,7 @@ eraseLast.addEventListener("click", () => {
         && secondNumber === ''
         && result === ''
     ) {
-        firstNumber = currentNumber;
-        currentNumber = '';
-        secondNumber = '';
+        secondNumber = currentNumber;
         result = '';
     }
         console.log(`first: ${firstNumber}`);
