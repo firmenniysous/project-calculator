@@ -44,14 +44,7 @@ const clearAll = document.getElementById("clear-all");
 const errorMessage = "ERROR";
 const point = document.getElementById("point");
 const zero = document.getElementById("zero");
-
-zero.addEventListener("click", e => {
-    if (numberOneArr.length === 0 || numberOneArr[0] === '0') {
-        zero.disabled = true;
-    } else {
-        zero.disabled = false;
-    }
-});
+zero.disabled = true;
 
 point.addEventListener("click", () => {
     if (numberOneArr.length === 0) {
@@ -61,7 +54,7 @@ point.addEventListener("click", () => {
 
 numbersBtn.forEach(btn => {
     btn.addEventListener("click", e => {
-        if (numberOneArr[0] === '0') {
+        if (numberOneArr.length !== 0) {
             zero.disabled = false;
         }
         if (firstNumber !== '' 
@@ -77,7 +70,15 @@ numbersBtn.forEach(btn => {
             numberOneArr.push(e.target.textContent);
             currentNumber = Number(numberOneArr.join(''));
         }
-        numberOneArr.includes(".") ? point.disabled = true : point.disabled = false;
+        if (numberOneArr.includes(".")) {
+            point.disabled = true;
+        } else {
+            point.disabled = false;
+            if (numberOneArr.at(0) === '0' && numberOneArr.length > 1) {
+                numberOneArr.shift();
+                output.textContent = 0;
+            }
+        }
         output.textContent = numberOneArr.join('');
         console.log(`first: ${firstNumber}`);
         console.log(`operator: ${operator}`);
@@ -93,6 +94,7 @@ numbersBtn.forEach(btn => {
 
 operators.forEach(btn => {
     btn.addEventListener ("click", e => {
+        point.disabled = false;
         if (firstNumber === '') {
             firstNumber = currentNumber;
             output.textContent = firstNumber;
