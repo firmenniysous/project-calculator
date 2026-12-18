@@ -85,7 +85,7 @@ To run this project locally:
 2. Navigate to the project directory:
 
    ```bash
-   cd calculator
+   cd project-calculator
    ```
 
 3. Open `index.html` in your browser.
