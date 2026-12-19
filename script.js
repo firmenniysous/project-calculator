@@ -94,6 +94,14 @@ numbersBtn.forEach(btn => {
 
 operators.forEach(btn => {
     btn.addEventListener ("click", e => {
+        if (firstNumber !== ''
+            && secondNumber !== ''
+            && result !== ''
+            && currentNumber === ''
+        ) {
+            firstNumber = result;
+            result = '';
+        }
         point.disabled = false;
         if (firstNumber === '') {
             firstNumber = currentNumber;
