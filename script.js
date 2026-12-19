@@ -44,6 +44,7 @@ const clearAll = document.getElementById("clear-all");
 const errorMessage = "ERROR";
 const point = document.getElementById("point");
 const zero = document.getElementById("zero");
+
 zero.disabled = true;
 
 point.addEventListener("click", () => {
@@ -204,27 +205,18 @@ equal.addEventListener("click", e => {
 });
 
 eraseLast.addEventListener("click", () => {
-    numberOneArr = String(output.textContent).split('');
+    numberOneArr = String(output.textContent).split("");
     numberOneArr.pop();
+    output.textContent = numberOneArr.join("");
     currentNumber = Number(numberOneArr.join(""));
-    currentNumber === 0 ? output.textContent = currentNumber : output.textContent = numberOneArr.join("");
-
     if (firstNumber !== ''
-        && operator !== ''
         && secondNumber !== ''
+        && operator !== ''
         && result !== ''
     ) {
         firstNumber = '';
         secondNumber = '';
-        result = '';
         operator = '';
-    } else if (
-        firstNumber !== ''
-        && operator !== ''
-        && secondNumber === ''
-        && result === ''
-    ) {
-        secondNumber = currentNumber;
         result = '';
     }
         console.log(`first: ${firstNumber}`);
