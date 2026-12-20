@@ -49,8 +49,24 @@ zero.disabled = true;
 
 point.addEventListener("click", () => {
     if (numberOneArr.length === 0) {
-        numberOneArr.unshift(0);
+        numberOneArr.push("0");
+        numberOneArr.push(".");
+        zero.disabled = false;
+    } else {
+        numberOneArr.push('.');
     }
+    if (numberOneArr.includes(".")) {
+        point.disabled = true;
+        zero.disabled = false
+    } else {
+        point.disabled = false;
+    }
+    if (result !== '') {
+        firstNumber = '';
+        secondNumber = '';
+        result = '';
+    }
+    output.textContent = numberOneArr.join("");
 })
 
 numbersBtn.forEach(btn => {
@@ -65,7 +81,7 @@ numbersBtn.forEach(btn => {
                 secondNumber = '';
                 result = '';
                 currentNumber = 0;
-                numberOneArr = [];
+                numberOneArr.splice(0);
             }
         if (numberOneArr.length < 11) {
             numberOneArr.push(e.target.textContent);
@@ -135,7 +151,7 @@ operators.forEach(btn => {
             }
         currentNumber = '';
         operator = e.target.textContent;
-        numberOneArr = [];
+        numberOneArr.splice(0);
         console.log(`first: ${firstNumber}`);
         console.log(`operator: ${operator}`);
         console.log(`second: ${secondNumber}`);
@@ -194,7 +210,7 @@ equal.addEventListener("click", e => {
         operators.forEach(btn => (btn.disabled = true));
         numbersBtn.forEach(btn => (btn.disabled = true));
     }
-    numberOneArr = [];
+    numberOneArr.splice(0);
     console.log(`first: ${firstNumber}`);
     console.log(`operator: ${operator}`);
     console.log(`second: ${secondNumber}`);
@@ -209,6 +225,7 @@ eraseLast.addEventListener("click", () => {
     numberOneArr.pop();
     output.textContent = numberOneArr.join("");
     currentNumber = Number(numberOneArr.join(""));
+    numberOneArr.length >= 1 ? output.textContent = numberOneArr.join("") : output.textContent = currentNumber;
     if (firstNumber !== ''
         && secondNumber !== ''
         && operator !== ''
