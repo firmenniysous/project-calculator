@@ -255,7 +255,7 @@ clearAll.addEventListener("click", () => {
     secondNumber = '';
     result = '';
     currentNumber = 0;
-    numberOneArr = [];
+    numberOneArr.splice(0);
     output.textContent = 0;
     console.log(`first: ${firstNumber}`);
     console.log(`operator: ${operator}`);
