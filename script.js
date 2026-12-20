@@ -145,6 +145,8 @@ operators.forEach(btn => {
                 secondNumber = '';
                 currentNumber = 0;
                 eraseLast.disabled = true;
+                point.disabled = true;
+                zero.disabled = true;
                 equal.disabled = true;
                 operators.forEach(btn => (btn.disabled = true));
                 numbersBtn.forEach(btn => (btn.disabled = true));
@@ -182,6 +184,8 @@ equal.addEventListener("click", e => {
         firstNumber = '';
         secondNumber = '';
         currentNumber = 0;
+        point.disabled = true;
+        zero.disabled = true;
         e.target.disabled = true;
         eraseLast.disabled = true;
         operators.forEach(btn => (btn.disabled = true));
@@ -203,6 +207,8 @@ equal.addEventListener("click", e => {
         output.textContent = errorMessage;
         result = '';
         firstNumber = '';
+        point.disabled = true;
+        zero.disabled = true;
         secondNumber = '';
         currentNumber = 0;
         e.target.disabled = true;
@@ -249,6 +255,8 @@ clearAll.addEventListener("click", () => {
     numbersBtn.forEach(btn => (btn.disabled = false));
     operators.forEach(btn => (btn.disabled = false));
     equal.disabled = false;
+    point.disabled = false;
+    zero.disabled = false;
     eraseLast.disabled = false;
     firstNumber = '';
     operator = '';
