@@ -18,6 +18,7 @@ An interactive calculator built with HTML, CSS, and JavaScript. This project was
 - Use the first operand as the second operand when no second operand is provided.
 - Delete the last entered digit.
 - Clear all calculations using the Clear (`C`) button.
+- Automatically insert a leading zero when entering a decimal number, displaying `0.` instead of `.`.
 - Display an `ERROR` message when attempting to divide by zero and disable further input until the calculator is reset.
 
 ## Examples
@@ -53,6 +54,15 @@ The display shows `8` before the subtraction operation is performed.
 ### Error Handling
 
 Division by zero displays an `ERROR` message. All calculator buttons become inactive except the Clear (`C`) button, which resets the calculator.
+
+### Automatic Leading Zero
+
+When the decimal point is pressed before entering any digits, the calculator automatically inserts a leading zero.
+
+```text
+Press .  →  0.
+Press 5  →  0.5
+```
 
 ## Built With
 
