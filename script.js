@@ -44,10 +44,35 @@ const clearAll = document.getElementById("clear-all");
 const errorMessage = "ERROR";
 const point = document.getElementById("point");
 const zero = document.getElementById("zero");
+const plusMinus = document.getElementById("plus-minus");
 
 zero.disabled = true;
 
-point.addEventListener("click", () => {
+plusMinus.addEventListener("click", e => {
+    if (!numberOneArr.includes("-")) {
+            numberOneArr.unshift("-");
+        } else if (numberOneArr.join("") <= 0) {
+            numberOneArr.shift(0);
+        }
+    if (result !== '') {
+        result = '';
+        firstNumber = '';
+        secondNumber = '';
+        operator = '';
+        currentNumber = '';
+    }
+    output.textContent = numberOneArr.join("");
+    currentNumber = numberOneArr.join("");
+    console.log(`first number: ${firstNumber}`);
+    console.log(`second number: ${secondNumber}`);
+    console.log(`operator: ${operator}`);
+    console.log(`result: ${result}`);
+    console.log(`current number: ${currentNumber}`);
+    console.log(`number one array: ${numberOneArr}`);
+    console.log("");
+})
+
+point.addEventListener("click", e => {
     if (numberOneArr.length === 0) {
         numberOneArr.push("0");
         numberOneArr.push(".");
@@ -56,10 +81,10 @@ point.addEventListener("click", () => {
         numberOneArr.push('.');
     }
     if (numberOneArr.includes(".")) {
-        point.disabled = true;
+        e.target.disabled = true;
         zero.disabled = false
     } else {
-        point.disabled = false;
+        e.target.disabled = false;
     }
     if (result !== '') {
         firstNumber = '';
@@ -97,6 +122,13 @@ numbersBtn.forEach(btn => {
             }
         }
         output.textContent = numberOneArr.join('');
+            console.log(`first number: ${firstNumber}`);
+    console.log(`second number: ${secondNumber}`);
+    console.log(`operator: ${operator}`);
+    console.log(`result: ${result}`);
+    console.log(`current number: ${currentNumber}`);
+    console.log(`number one array: ${numberOneArr}`);
+    console.log("");
     })
 });
 
@@ -147,6 +179,13 @@ operators.forEach(btn => {
         currentNumber = '';
         operator = e.target.textContent;
         numberOneArr.splice(0);
+            console.log(`first number: ${firstNumber}`);
+    console.log(`second number: ${secondNumber}`);
+    console.log(`operator: ${operator}`);
+    console.log(`result: ${result}`);
+    console.log(`current number: ${currentNumber}`);
+    console.log(`number one array: ${numberOneArr}`);
+    console.log("");
     });
 });
 
@@ -203,6 +242,13 @@ equal.addEventListener("click", e => {
         numbersBtn.forEach(btn => (btn.disabled = true));
     }
     numberOneArr.splice(0);
+        console.log(`first number: ${firstNumber}`);
+    console.log(`second number: ${secondNumber}`);
+    console.log(`operator: ${operator}`);
+    console.log(`result: ${result}`);
+    console.log(`current number: ${currentNumber}`);
+    console.log(`number one array: ${numberOneArr}`);
+    console.log("");
 });
 
 eraseLast.addEventListener("click", () => {
@@ -221,6 +267,13 @@ eraseLast.addEventListener("click", () => {
         operator = '';
         result = '';
     }
+        console.log(`first number: ${firstNumber}`);
+    console.log(`second number: ${secondNumber}`);
+    console.log(`operator: ${operator}`);
+    console.log(`result: ${result}`);
+    console.log(`current number: ${currentNumber}`);
+    console.log(`number one array: ${numberOneArr}`);
+    console.log("");
 });
 
 clearAll.addEventListener("click", () => {
@@ -237,4 +290,11 @@ clearAll.addEventListener("click", () => {
     currentNumber = 0;
     numberOneArr.splice(0);
     output.textContent = 0;
+    console.log(`first number: ${firstNumber}`);
+    console.log(`second number: ${secondNumber}`);
+    console.log(`operator: ${operator}`);
+    console.log(`result: ${result}`);
+    console.log(`current number: ${currentNumber}`);
+    console.log(`number one array: ${numberOneArr}`);
+    console.log("");
 })
