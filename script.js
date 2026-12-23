@@ -110,10 +110,6 @@ numbersBtn.forEach(btn => {
             point.disabled = true;
         } else {
             point.disabled = false;
-            if (numberOneArr.at(0) === '0' && numberOneArr.length > 1) {
-                numberOneArr.shift();
-                output.textContent = 0;
-            }
         }
         output.textContent = numberOneArr.join('');
             console.log(`first number: ${firstNumber}`);
