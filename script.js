@@ -46,6 +46,8 @@ const point = document.getElementById("point");
 const zero = document.getElementById("zero");
 const plusMinus = document.getElementById("plus-minus");
 
+
+
 plusMinus.addEventListener("click", e => {
     if (!numberOneArr.includes("-")) {
             numberOneArr.unshift("-");
@@ -71,7 +73,7 @@ plusMinus.addEventListener("click", e => {
 })
 
 point.addEventListener("click", e => {
-    if (numberOneArr.length === 0) {
+    if (numberOneArr.length === 0 || numberOneArr.length === 1 && numberOneArr.at(0) === "-") {
         numberOneArr.push("0");
         numberOneArr.push(".");
     } else {
@@ -79,7 +81,6 @@ point.addEventListener("click", e => {
     }
     if (numberOneArr.includes(".")) {
         e.target.disabled = true;
-        zero.disabled = false
     } else {
         e.target.disabled = false;
     }
@@ -200,7 +201,6 @@ equal.addEventListener("click", e => {
         secondNumber = '';
         currentNumber = 0;
         point.disabled = true;
-        zero.disabled = true;
         e.target.disabled = true;
         eraseLast.disabled = true;
         operators.forEach(btn => (btn.disabled = true));
@@ -223,7 +223,6 @@ equal.addEventListener("click", e => {
         result = '';
         firstNumber = '';
         point.disabled = true;
-        zero.disabled = true;
         secondNumber = '';
         currentNumber = 0;
         e.target.disabled = true;
@@ -232,6 +231,7 @@ equal.addEventListener("click", e => {
         numbersBtn.forEach(btn => (btn.disabled = true));
     }
     numberOneArr.splice(0);
+    currentNumber = 0;
         console.log(`first number: ${firstNumber}`);
     console.log(`second number: ${secondNumber}`);
     console.log(`operator: ${operator}`);
