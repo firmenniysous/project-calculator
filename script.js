@@ -60,7 +60,7 @@ plusMinus.addEventListener("click", e => {
         currentNumber = '';
     }
     output.textContent = numberOneArr.join("");
-    currentNumber = numberOneArr.join("");
+    currentNumber = Number(numberOneArr.join(""));
     console.log(`first number: ${firstNumber}`);
     console.log(`second number: ${secondNumber}`);
     console.log(`operator: ${operator}`);
