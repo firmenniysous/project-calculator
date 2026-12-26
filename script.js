@@ -45,6 +45,40 @@ const errorMessage = "ERROR";
 const point = document.getElementById("point");
 const zero = document.getElementById("zero");
 const plusMinus = document.getElementById("plus-minus");
+const button = document.querySelectorAll("button");
+const grey = document.querySelectorAll(".grey");
+
+button.forEach(btn => {
+    btn.addEventListener("mouseover", e => {
+        e.target.style.backgroundColor = "rgb(140, 56, 56)";
+    })
+});
+
+numbersBtn.forEach(btn => {
+    btn.addEventListener("mouseout", e => {
+        e.target.style.backgroundColor = "rgb(131, 77, 45)"
+    })
+});
+
+operators.forEach(btn => {
+    btn.addEventListener("mouseout", e => {
+        e.target.style.backgroundColor = "rgb(131, 77, 45)"
+    })
+});
+
+point.addEventListener("mouseout", e => {
+    e.target.style.backgroundColor = "rgb(48, 30, 30)";
+})
+
+equal.addEventListener("mouseout", e => {
+    e.target.style.backgroundColor = "rgb(48, 30, 30)";
+});
+
+grey.forEach(btn => {
+    btn.addEventListener("mouseout", e => {
+        e.target.style.backgroundColor = "rgb(123, 106, 74)"
+    })
+})
 
 plusMinus.addEventListener("click", e => {
     if (!numberOneArr.includes("-")) {
