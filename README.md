@@ -20,6 +20,7 @@ An interactive calculator built with HTML, CSS, and JavaScript. This project was
 - Clear all calculations using the Clear (`C`) button.
 - Automatically insert a leading zero when entering a decimal number, displaying `0.` instead of `.`.
 - Display an `ERROR` message when attempting to divide by zero and disable further input until the calculator is reset.
+- Provides visual feedback by changing the background color of buttons on hover.
 
 ## Examples
 
