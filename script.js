@@ -46,8 +46,6 @@ const point = document.getElementById("point");
 const zero = document.getElementById("zero");
 const plusMinus = document.getElementById("plus-minus");
 
-zero.disabled = true;
-
 plusMinus.addEventListener("click", e => {
     if (!numberOneArr.includes("-")) {
             numberOneArr.unshift("-");
@@ -73,7 +71,7 @@ plusMinus.addEventListener("click", e => {
 })
 
 point.addEventListener("click", e => {
-    if (numberOneArr.length === 0) {
+    if (numberOneArr.length === 0 || numberOneArr.length === 1 && numberOneArr.at(0) === "-") {
         numberOneArr.push("0");
         numberOneArr.push(".");
         zero.disabled = false;
@@ -96,6 +94,9 @@ point.addEventListener("click", e => {
 
 numbersBtn.forEach(btn => {
     btn.addEventListener("click", e => {
+        if (numberOneArr.at(1) === "0" && numberOneArr.includes("-") && !numberOneArr.includes(".")) {
+            numberOneArr.pop();
+        }
         if (numberOneArr.length !== 0) {
             zero.disabled = false;
         }
