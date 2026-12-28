@@ -63,7 +63,7 @@ body {
 }
 
 main {
-    margin-top: 48px;
+    margin-top: 28px;
     flex: 1;
 }
 
@@ -92,7 +92,7 @@ footer {
     color: wheat;
     width: 100vw;
     text-align: center;
-    padding: 2px;
+    padding: 1px;
 }
 
 footer a {
