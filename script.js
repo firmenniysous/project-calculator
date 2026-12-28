@@ -48,14 +48,6 @@ const plusMinus = document.getElementById("plus-minus");
 const button = document.querySelectorAll("button");
 const grey = document.querySelectorAll(".grey");
 
-function highlightOutput() {
-    output.classList.add("active");
-
-    setTimeout(() => {
-        output.classList.remove("active");
-    }, 1000);
-}
-
 button.forEach(btn => {
     btn.addEventListener("mouseover", e => {
         e.target.style.backgroundColor = "rgb(140, 56, 56)";
@@ -85,12 +77,6 @@ equal.addEventListener("mouseout", e => {
 grey.forEach(btn => {
     btn.addEventListener("mouseout", e => {
         e.target.style.backgroundColor = "rgb(123, 106, 74)"
-    })
-})
-
-button.forEach(btn => {
-    btn.addEventListener("click", () => {
-        highlightOutput();
     })
 })
 
