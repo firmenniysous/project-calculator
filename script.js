@@ -291,3 +291,35 @@ clearAll.addEventListener("click", () => {
     numberOneArr.splice(0);
     output.textContent = 0;
 })
+
+document.addEventListener("keydown", e => {
+
+    numbersBtn.forEach(btn => {
+        if (btn.textContent === e.key) {
+            btn.click();
+        }
+    });
+
+    operators.forEach(btn => {
+        if (btn.textContent === e.key) {
+            btn.click();
+        }
+    })
+
+    if (e.key === "Enter" || e.key === "=") {
+        e.preventDefault();
+        equal.click();
+    }
+
+    if (e.key === "Escape" || e.key === "c" || e.key === "C") {
+        clearAll.click();
+    }
+
+    if (e.key === "Backspace") {
+        eraseLast.click();
+    }
+
+    if (e.key === "." || e.key === ",") {
+        point.click();
+    }
+});
