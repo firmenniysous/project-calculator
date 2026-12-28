@@ -22,6 +22,16 @@ An interactive calculator built with HTML, CSS, and JavaScript. This project was
 - Display an `ERROR` message when attempting to divide by zero and disable further input until the calculator is reset.
 - Provides visual feedback by changing the background color of buttons on hover.
 
+### Keyboard Support
+
+- Perform calculations using your keyboard without clicking the on-screen buttons.
+- Use number keys (`0–9`) to enter numbers.
+- Use arithmetic operators (`+`, `-`, `*`, `/`) to perform calculations.
+- Press `Enter` or `=` to get the result.
+- Press `Backspace` to delete the last digit.
+- Press `Escape` or `C` to clear the display.
+- Use `.` or `,` to enter decimal numbers.
+
 ## Examples
 
 ### Repeated Equals
